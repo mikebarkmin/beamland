@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=WayCast
+Comment=Share a screen or window with Clevershare, Chromecast or Miracast
+Exec=waycast-gui
+Icon=io.github.waycast.WayCast
+Terminal=false
+Categories=Network;RemoteAccess;
+StartupWMClass=io.github.waycast.WayCast
+Actions=tray;
+
+[Desktop Action tray]
+Name=Start in the tray
+Exec=waycast-gui --tray

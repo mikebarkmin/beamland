@@ -1,0 +1,3 @@
+include docs/clevershare.md
+include tools/mkicons.py
+recursive-include tests test_*.py

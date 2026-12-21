@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waycast"
+version = "0.2.0"
+description = "Wayland screen sharing for Clevershare, Chromecast and Miracast"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PyChromecast>=14,<15"]
+
+[project.optional-dependencies]
+# Usually better from the distribution (pipx install --system-site-packages).
+gst = ["PyGObject"]
+
+[project.scripts]
+waycast = "clevershare_linux.cli:main"
+waycast-gui = "clevershare_linux.gui:main"
+clevershare = "clevershare_linux.cli:main"
+clevershare-gui = "clevershare_linux.gui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+clevershare_linux = ["icons/*.svg"]
+
+[tool.setuptools.data-files]
+"share/applications" = ["data/io.github.waycast.WayCast.desktop"]
+"share/icons/hicolor/scalable/apps" = ["src/clevershare_linux/icons/io.github.waycast.WayCast.svg"]
