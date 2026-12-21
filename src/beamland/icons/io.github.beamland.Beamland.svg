@@ -1,1 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3584e4"/><stop offset="1" stop-color="#1a5fb4"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#g)"/><g transform="translate(24 24) scale(5)"><path d="M5.4 10.25H1.75V1.75h12.5v8.5h-3.65" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/><rect x="6.15" y="8.1" width="3.7" height="7.15" rx="0.7" fill="none" stroke="#ffffff" stroke-width="1.2"/><circle cx="8" cy="13.85" r="0.55" fill="#ffffff"/><path d="M5.45 5.25a3.6 3.6 0 0 1 5.1 0" fill="none" stroke="#ffffff" stroke-width="1.15" stroke-linecap="round"/><path d="M6.75 6.55a1.75 1.75 0 0 1 2.5 0" fill="none" stroke="#ffffff" stroke-width="1.15" stroke-linecap="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#454491"/><stop offset="1" stop-color="#292763"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0.35" y2="1">
+      <stop stop-color="#16174e"/><stop offset=".52" stop-color="#4741bb"/>
+      <stop offset="1" stop-color="#a88fff"/>
+    </linearGradient>
+    <linearGradient id="beam" x1=".24" y1=".8" x2=".86" y2=".08">
+      <stop stop-color="#fff"/><stop offset=".45" stop-color="#89fff9"/>
+      <stop offset="1" stop-color="#60e9ff" stop-opacity=".22"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" x2="1" y2=".15">
+      <stop stop-color="#0cccdf"/><stop offset="1" stop-color="#72ffd9"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" x2=".9" y2=".5">
+      <stop stop-color="#117bcc"/><stop offset="1" stop-color="#1257ad"/>
+    </linearGradient>
+    <linearGradient id="signal" x2=".25" y2="1">
+      <stop stop-color="#64fdec"/><stop offset=".55" stop-color="#22d6e0"/>
+      <stop offset="1" stop-color="#00afd5"/>
+    </linearGradient>
+    <clipPath id="display"><path d="M 13,44.4 V 34 Q 13,21 26,21 H 102 Q 115,21 115,34 V 90 Q 115,103 102,103 H 71.6 A 66,66 0 0 0 13,44.4 Z"/></clipPath>
+  </defs>
+  <path fill="#191747" transform="translate(0 5)" d="M 6,48 V 34 Q 6,14 26,14 H 102 Q 122,14 122,34 V 90 Q 122,110 102,110 H 68 A 62,62 0 0 0 6,48 Z"/>
+  <path fill="url(#rim)" d="M 6,48 V 34 Q 6,14 26,14 H 102 Q 122,14 122,34 V 90 Q 122,110 102,110 H 68 A 62,62 0 0 0 6,48 Z"/>
+  <g clip-path="url(#display)">
+    <path fill="url(#sky)" d="M12 20H116V105H12Z"/>
+    <path fill="url(#beam)" d="M6 110L71 18H119V54Z"/>
+    <path fill="#fff" opacity=".22" d="M6 110L83 19H104Z"/>
+    <g fill="#fff">
+      <circle cx="27" cy="39" r="1.6"/>
+      <circle cx="52" cy="30" r="1.25"/>
+      <circle cx="108" cy="49" r="1.15"/>
+      <path d="M88 25Q89 37 100 38Q89 39 88 51Q87 39 76 38Q87 37 88 25Z"/>
+    </g>
+    <path fill="#8985ff" d="M14 67L41 49Q44 47 47 50L83 83V110H14Z"/>
+    <path fill="url(#ridge)" d="M27 93L73 51Q77 47 81 51L116 86V110H27Z"/>
+    <path fill="#179cd3" d="M77 49Q79 49 81 51L116 86V105H56L82 72Z"/>
+    <path fill="url(#hill)" d="M30 64Q61 63 94 96L111 108H30Z"/>
+    <path fill="#253394" d="M53 109Q76 86 117 67V109Z"/>
+  </g>
+  <g fill="none" stroke-width="10" stroke-linecap="round">
+    <path stroke="#0079a7" transform="translate(0 4)" d="M11 62A43 43 0 0 1 54 105M11 81A24 24 0 0 1 35 105"/>
+    <path stroke="url(#signal)" d="M11 62A43 43 0 0 1 54 105M11 81A24 24 0 0 1 35 105"/>
+  </g>
+  <circle fill="#0079a7" cx="13" cy="107" r="7"/>
+  <circle fill="#14cce3" cx="13" cy="103" r="7"/>
+</svg>
