@@ -2,9 +2,9 @@ import os
 import unittest
 from unittest.mock import Mock, patch
 
-from clevershare_linux import cli, desktop, portal, remote
-from clevershare_linux.hyprland import Monitor
-from clevershare_linux.uinput import BTN_LEFT
+from beamland import cli, desktop, portal, remote
+from beamland.hyprland import Monitor
+from beamland.uinput import BTN_LEFT
 
 try:
     from gi.repository import Gio, GLib
@@ -131,7 +131,7 @@ class PortalMessages(unittest.TestCase):
 
 
 class EIS(unittest.TestCase):
-    @patch("clevershare_linux.eis.Sender")
+    @patch("beamland.eis.Sender")
     def test_no_dbus_after_eis_connection(self, sender):
         sc = session()
         sc.stream.mapping_id = "board"
@@ -142,7 +142,7 @@ class EIS(unittest.TestCase):
         sender.return_value.close.assert_called_once()
 
     def test_mapping_id_selects_correct_region(self):
-        from clevershare_linux.eis import ABSOLUTE, Sender
+        from beamland.eis import ABSOLUTE, Sender
         sender = Sender.__new__(Sender)
         sender.lib = lib = Mock()
         sender.mapping = b"board"

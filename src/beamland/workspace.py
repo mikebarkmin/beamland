@@ -22,7 +22,7 @@ from . import hyprland
 
 log = logging.getLogger(__name__)
 
-NAME = "CLEVERSHARE"
+NAME = "BEAMLAND"
 
 
 @dataclass

@@ -19,11 +19,11 @@ from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
 from . import capture, cli, discovery, pincode, prompt, receivers, tray  # noqa: E402
 from .session import SessionError  # noqa: E402
 
-log = logging.getLogger("clevershare")
+log = logging.getLogger("beamland")
 
 APP_ID = "io.github.beamland.Beamland"
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") \
-    / "clevershare" / "gui.json"
+    / "beamland" / "gui.json"
 PIN_ONLY = "Use PIN only"
 OTHER = "Enter address…"
 MANUAL = {"Chromecast by IP": "chromecast", "Miracast by IP": "miracast"}

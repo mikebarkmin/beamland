@@ -25,7 +25,7 @@ from .session import ControlSession, SessionError, find_control_port
 from .touchback import TouchBackReceiver
 from .video import VideoStreamer
 
-log = logging.getLogger("clevershare")
+log = logging.getLogger("beamland")
 
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
@@ -278,7 +278,7 @@ class Share:
 
 
 BOARD_SIZES = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") \
-    / "clevershare" / "board-sizes.json"
+    / "beamland" / "board-sizes.json"
 
 
 def board_sizes() -> dict[str, list[int]]:

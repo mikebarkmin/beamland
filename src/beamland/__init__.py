@@ -1,4 +1,4 @@
-"""Beamland screen sharing. The original module path remains compatible.
+"""Beamland screen sharing.
 
 Protocol notes: see docs/clevershare.md in the repository.
 """

@@ -1,11 +1,11 @@
 import unittest
 from unittest.mock import Mock, patch
 
-from clevershare_linux.capture import GstEncoder
-from clevershare_linux.injector import TouchInjector
-from clevershare_linux.protocol import Message, Touch
-from clevershare_linux.uinput import BTN_LEFT
-from clevershare_linux.video import VideoStreamer
+from beamland.capture import GstEncoder
+from beamland.injector import TouchInjector
+from beamland.protocol import Message, Touch
+from beamland.uinput import BTN_LEFT
+from beamland.video import VideoStreamer
 
 
 class FramePacing(unittest.TestCase):
@@ -42,7 +42,7 @@ class Congestion(unittest.TestCase):
         self.assertTrue(self.video._skip_frame(False))
         self.assertFalse(self.video._skip_frame(True))
 
-    @patch("clevershare_linux.video.time.monotonic")
+    @patch("beamland.video.time.monotonic")
     def test_tcp_stall_does_not_disable_receiver_feedback(self, clock):
         self.video.link = Mock(disabled=None)
         self.video.link.lag.return_value = 0
@@ -60,7 +60,7 @@ class Congestion(unittest.TestCase):
         self.video.link.lag.return_value = 0.3
         self.assertTrue(self.video._skip_frame())
 
-    @patch("clevershare_linux.video.time.monotonic")
+    @patch("beamland.video.time.monotonic")
     def test_persistent_lag_and_recovery(self, clock):
         self.video.backlog.return_value = 0
         self.video.link = Mock()
@@ -82,7 +82,7 @@ class Gestures(unittest.TestCase):
         self.inject = TouchInjector(self.pointer, lambda x, y: (int(x), int(y)))
         self.addCleanup(self.inject.stop)
 
-    @patch("clevershare_linux.injector.threading.Timer")
+    @patch("beamland.injector.threading.Timer")
     def test_scroll_cancels_press(self, timer):
         self.inject(Message(3, Touch.LEFT_DOWN))
         self.inject(Message(3, Touch.WHEEL, {"y": 2}))
@@ -90,7 +90,7 @@ class Gestures(unittest.TestCase):
         self.pointer.button.assert_not_called()
         self.pointer.scroll.assert_called_once_with(-6, 0)
 
-    @patch("clevershare_linux.injector.threading.Timer")
+    @patch("beamland.injector.threading.Timer")
     def test_drag_does_not_wait_for_timer(self, timer):
         self.inject(Message(3, Touch.LEFT_DOWN))
         self.inject(Message(3, Touch.MOVE, {"x": 20}))
@@ -98,7 +98,7 @@ class Gestures(unittest.TestCase):
         self.inject(Message(3, Touch.LEFT_UP))
         self.pointer.button.assert_called_with(BTN_LEFT, False)
 
-    @patch("clevershare_linux.injector.threading.Timer")
+    @patch("beamland.injector.threading.Timer")
     def test_handwriting_starts_immediately_and_lifts_between_strokes(self, timer):
         from unittest.mock import call
         self.inject.handwriting = True
@@ -113,7 +113,7 @@ class Gestures(unittest.TestCase):
         self.pointer.button.assert_called_with(BTN_LEFT, False)
 
     def test_long_press_is_a_dot_only_in_handwriting_mode(self):
-        from clevershare_linux.uinput import BTN_RIGHT
+        from beamland.uinput import BTN_RIGHT
         press = Message(3, Touch.RIGHT_CLICK, {"x": 34, "y": 25})
         self.inject(press)
         self.pointer.click.assert_called_once_with(BTN_RIGHT)
@@ -124,10 +124,10 @@ class Gestures(unittest.TestCase):
 
 
 class PointerCapabilities(unittest.TestCase):
-    @patch("clevershare_linux.uinput.os.open", return_value=42)
-    @patch("clevershare_linux.uinput.fcntl.ioctl")
+    @patch("beamland.uinput.os.open", return_value=42)
+    @patch("beamland.uinput.fcntl.ioctl")
     def test_avoid_two_button_emulation_delay(self, ioctl, _open):
-        from clevershare_linux.uinput import BTN_MIDDLE, UI_SET_KEYBIT, VirtualPointer
+        from beamland.uinput import BTN_MIDDLE, UI_SET_KEYBIT, VirtualPointer
 
         pointer = VirtualPointer()
         ioctl.assert_any_call(pointer.fd, UI_SET_KEYBIT, BTN_MIDDLE)
@@ -153,7 +153,7 @@ class XournalGestures(unittest.TestCase):
         self.p.zoom.assert_not_called()
 
     def test_pan_uses_horizontal_accumulation_and_vertical_deltas(self):
-        from clevershare_linux.uinput import BTN_MIDDLE
+        from beamland.uinput import BTN_MIDDLE
         self.send(Touch.LEFT_DOWN, 10000, 20000)
         self.send(Touch.WHEEL, 120, 40)
         self.send(Touch.WHEEL, 300, 60)
@@ -179,7 +179,7 @@ class XournalGestures(unittest.TestCase):
         self.p.button.assert_not_called()
 
     def test_zoom_releases_modifier_on_error(self):
-        from clevershare_linux.uinput import EV_KEY, KEY_LEFTCTRL, VirtualPointer
+        from beamland.uinput import EV_KEY, KEY_LEFTCTRL, VirtualPointer
         p = VirtualPointer.__new__(VirtualPointer)
         p._emit = Mock()
         p.scroll = Mock(side_effect=OSError)
@@ -205,7 +205,7 @@ class ClassiGestures(unittest.TestCase):
         p.button.assert_not_called()
 
     def test_cli_profiles(self):
-        from clevershare_linux.cli import parse_args
+        from beamland.cli import parse_args
         self.assertIsNone(parse_args([]).gestures)
         for profile in ("xournal", "classi"):
             self.assertEqual(parse_args([f"--{profile}-gestures"]).gestures, profile)

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 try:
-    from clevershare_linux import gui, portal
+    from beamland import gui, portal
 except (ImportError, ValueError):
     gui = None
 

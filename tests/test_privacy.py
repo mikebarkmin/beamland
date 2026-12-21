@@ -2,8 +2,8 @@ import threading
 import unittest
 from unittest.mock import Mock
 
-from clevershare_linux import pincode, session
-from clevershare_linux.protocol import Cmd
+from beamland import pincode, session
+from beamland.protocol import Cmd
 
 
 class PinPrivacy(unittest.TestCase):

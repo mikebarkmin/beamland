@@ -27,7 +27,7 @@ MONITOR, WINDOW, VIRTUAL = 1, 2, 4
 CURSOR_HIDDEN, CURSOR_EMBEDDED, CURSOR_METADATA = 1, 2, 4
 
 TOKEN_FILE = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") \
-    / "clevershare" / "portal-restore-tokens.json"
+    / "beamland" / "portal-restore-tokens.json"
 
 
 class PortalError(RuntimeError):
@@ -70,7 +70,7 @@ class ScreenCast:
     # -- D-Bus helpers ----------------------------------------------------
     def _token(self) -> str:
         self._n += 1
-        return f"clevershare{os.getpid()}_{self._n}"
+        return f"beamland{os.getpid()}_{self._n}"
 
     def _call(self, method: str, args, fd_list=None, *, interface=IFACE):
         GLib = self.GLib

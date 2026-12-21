@@ -13,7 +13,7 @@ from urllib.error import HTTPError
 from urllib.parse import urljoin
 from urllib.request import urlopen
 
-from clevershare_linux import capture, cli, miracast, receivers
+from beamland import capture, cli, miracast, receivers
 
 
 def plugins(*names):

@@ -15,17 +15,15 @@ dependencies = ["PyChromecast>=14,<15"]
 gst = ["PyGObject"]
 
 [project.scripts]
-beamland = "clevershare_linux.cli:main"
-beamland-gui = "clevershare_linux.gui:main"
-clevershare = "clevershare_linux.cli:main"
-clevershare-gui = "clevershare_linux.gui:main"
+beamland = "beamland.cli:main"
+beamland-gui = "beamland.gui:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-clevershare_linux = ["icons/*.svg"]
+beamland = ["icons/*.svg"]
 
 [tool.setuptools.data-files]
 "share/applications" = ["data/io.github.beamland.Beamland.desktop"]
-"share/icons/hicolor/scalable/apps" = ["src/clevershare_linux/icons/io.github.beamland.Beamland.svg"]
+"share/icons/hicolor/scalable/apps" = ["src/beamland/icons/io.github.beamland.Beamland.svg"]
