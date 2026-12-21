@@ -125,7 +125,7 @@ class NetworkManager:
         """Create a temporary, non-default Wi-Fi Direct connection for this share."""
         V = self.V
         settings = {
-            "connection": {"id": V("s", "WayCast"), "type": V("s", "wifi-p2p"),
+            "connection": {"id": V("s", "Beamland"), "type": V("s", "wifi-p2p"),
                            "autoconnect": V("b", False)},
             "wifi-p2p": {"peer": V("s", target.mac),
                          "wfd-ies": V("ay", bytes.fromhex("00 0006 0090 1c44 00c8"))},

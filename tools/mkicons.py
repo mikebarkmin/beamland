@@ -1,4 +1,4 @@
-"""Generate the WayCast icons (tray symbolic variants + app icon)."""
+"""Generate the Beamland icons (tray symbolic variants + app icon)."""
 import sys
 from pathlib import Path
 
@@ -15,14 +15,14 @@ FILLED = f'<rect x="7.05" y="9" width="1.9" height="3.75" fill="{C}"/>'
 WARN = (f'<rect x="7.35" y="2.9" width="1.3" height="2.4" rx="0.4" fill="{C}"/>'
         f'<circle cx="8" cy="6.35" r="0.68" fill="{C}"/>')
 HEAD = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">'
-variants = {"waycast-symbolic": SCREEN + PHONE + ARCS,
-            "waycast-sharing-symbolic": SCREEN + PHONE + FILLED + ARCS,
-            "waycast-warning-symbolic": SCREEN + PHONE + WARN}
+variants = {"beamland-symbolic": SCREEN + PHONE + ARCS,
+            "beamland-sharing-symbolic": SCREEN + PHONE + FILLED + ARCS,
+            "beamland-warning-symbolic": SCREEN + PHONE + WARN}
 for name, body in variants.items():
     (out / f"{name}.svg").write_text(f"{HEAD}{body}</svg>\n")
 # App icon: the symbol in white on a blue rounded square.
 glyph = (SCREEN + PHONE + ARCS).replace(C, "#ffffff")
-(out / "io.github.waycast.WayCast.svg").write_text(
+(out / "io.github.beamland.Beamland.svg").write_text(
     '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">'
     '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
     '<stop offset="0" stop-color="#3584e4"/><stop offset="1" stop-color="#1a5fb4"/>'

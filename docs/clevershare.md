@@ -1,6 +1,6 @@
 # Clevershare interoperability
 
-WayCast implements the sender side of the protocol observed with a Clevertouch
+Beamland implements the sender side of the protocol observed with a Clevertouch
 IMPACT board running Clevershare 5.9.2. This document describes the working
 path in the client. Other firmware may behave differently.
 
@@ -8,7 +8,7 @@ path in the client. Other firmware may behave differently.
 
 The board advertises its room name over mDNS using `_airplay._tcp`. A local
 PIN can also identify the board's address and control port. See
-[`pincode.py`](../src/clevershare_linux/pincode.py) for the formats. WayCast
+[`pincode.py`](../src/clevershare_linux/pincode.py) for the formats. Beamland
 does not contact the vendor's cloud service to resolve internet codes.
 
 Control messages are length-prefixed protobuf records over TCP with a JSON
@@ -43,7 +43,7 @@ share the video packet counter.
 
 ## Touch-back
 
-WayCast sends heartbeats to the negotiated UDP port. The board sends pointer
+Beamland sends heartbeats to the negotiated UDP port. The board sends pointer
 events back to the heartbeat source port. A touch position is normalized to
 0 through 65535 on each axis. Wheel messages use those fields for deltas.
 The tested board reports mouse gestures rather than individual fingers or

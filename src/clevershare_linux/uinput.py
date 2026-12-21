@@ -31,7 +31,7 @@ BUS_VIRTUAL = 0x06
 
 
 class VirtualPointer:
-    def __init__(self, name: str = "WayCast touch-back", *, gestures: bool = False) -> None:
+    def __init__(self, name: str = "Beamland touch-back", *, gestures: bool = False) -> None:
         try:
             self.fd = os.open("/dev/uinput", os.O_WRONLY | os.O_NONBLOCK)
         except PermissionError as e:

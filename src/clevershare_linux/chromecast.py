@@ -99,7 +99,7 @@ def cast(args, target, src, done, state):
                 return
             if time.monotonic() > deadline or not device.socket_client.is_alive():
                 raise RuntimeError("Could not connect to Chromecast")
-        with tempfile.TemporaryDirectory(prefix="waycast-") as directory:
+        with tempfile.TemporaryDirectory(prefix="beamland-") as directory:
             folder = Path(directory)
             playlist = folder / "live.m3u8"
             mode = (1280, 720, min(30, max(1, args.fps)))
@@ -115,7 +115,7 @@ def cast(args, target, src, done, state):
                 if done.is_set():
                     return
                 log.info("waiting for Chromecast playback on TCP port %s", urlsplit(url).port)
-                media.play_media(url, "application/x-mpegURL", title="WayCast", stream_type="LIVE",
+                media.play_media(url, "application/x-mpegURL", title="Beamland", stream_type="LIVE",
                                  media_info={"hlsSegmentFormat": "TS", "hlsVideoSegmentFormat": "MPEG2_TS"})
                 deadline = time.monotonic() + 30
                 playing = False

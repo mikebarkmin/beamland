@@ -115,7 +115,7 @@ LIGHT, DARK = "#ffffff", "#2e3436"      # icon colour on a dark / light bar
 ICON_SCALE = 0.75
 
 
-ICON_DIR = Path(__file__).parent / "icons"     # WayCast's own icons
+ICON_DIR = Path(__file__).parent / "icons"     # Beamland's own icons
 
 
 def _icon_file(name: str) -> Path | None:
@@ -196,9 +196,9 @@ class MenuItem:
 
 @dataclass
 class TrayState:
-    icon: str = "waycast-symbolic"
+    icon: str = "beamland-symbolic"
     status: str = "Active"              # Active, Passive or NeedsAttention
-    title: str = "WayCast"
+    title: str = "Beamland"
     tooltip: str = ""
     items: list[MenuItem] = field(default_factory=list)
 

@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "waycast"
+name = "beamland"
 version = "0.2.0"
 description = "Wayland screen sharing for Clevershare, Chromecast and Miracast"
 readme = "README.md"
@@ -15,8 +15,8 @@ dependencies = ["PyChromecast>=14,<15"]
 gst = ["PyGObject"]
 
 [project.scripts]
-waycast = "clevershare_linux.cli:main"
-waycast-gui = "clevershare_linux.gui:main"
+beamland = "clevershare_linux.cli:main"
+beamland-gui = "clevershare_linux.gui:main"
 clevershare = "clevershare_linux.cli:main"
 clevershare-gui = "clevershare_linux.gui:main"
 
@@ -27,5 +27,5 @@ where = ["src"]
 clevershare_linux = ["icons/*.svg"]
 
 [tool.setuptools.data-files]
-"share/applications" = ["data/io.github.waycast.WayCast.desktop"]
-"share/icons/hicolor/scalable/apps" = ["src/clevershare_linux/icons/io.github.waycast.WayCast.svg"]
+"share/applications" = ["data/io.github.beamland.Beamland.desktop"]
+"share/icons/hicolor/scalable/apps" = ["src/clevershare_linux/icons/io.github.beamland.Beamland.svg"]

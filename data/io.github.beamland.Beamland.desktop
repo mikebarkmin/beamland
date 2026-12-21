@@ -1,14 +1,14 @@
 [Desktop Entry]
 Type=Application
-Name=WayCast
+Name=Beamland
 Comment=Share a screen or window with Clevershare, Chromecast or Miracast
-Exec=waycast-gui
-Icon=io.github.waycast.WayCast
+Exec=beamland-gui
+Icon=io.github.beamland.Beamland
 Terminal=false
 Categories=Network;RemoteAccess;
-StartupWMClass=io.github.waycast.WayCast
+StartupWMClass=io.github.beamland.Beamland
 Actions=tray;
 
 [Desktop Action tray]
 Name=Start in the tray
-Exec=waycast-gui --tray
+Exec=beamland-gui --tray

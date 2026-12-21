@@ -1,4 +1,4 @@
-"""WayCast shares a Wayland screen with Clevershare, Chromecast or Miracast."""
+"""Beamland shares a Wayland screen with Clevershare, Chromecast or Miracast."""
 from __future__ import annotations
 
 import argparse
@@ -29,7 +29,7 @@ log = logging.getLogger("clevershare")
 
 
 def parse_args(argv: list[str] | None) -> argparse.Namespace:
-    ap = argparse.ArgumentParser(prog="waycast", description=__doc__)
+    ap = argparse.ArgumentParser(prog="beamland", description=__doc__)
     ap.add_argument("board", nargs="?",
                     help="board name (as announced via mDNS) or IP address, or just the PIN "
                          "shown on the board (it contains the address); "
@@ -119,9 +119,9 @@ def main(argv: list[str] | None = None) -> int:
             except KeyboardInterrupt:
                 return 130
         if a.board and a.pin and len(a.board) == len(a.pin) == 3 and pin_only(a.board + a.pin):
-            a.board, a.pin = a.board + a.pin, None  # `waycast TAA BBB` without quotes
+            a.board, a.pin = a.board + a.pin, None  # `beamland TAA BBB` without quotes
         if a.board and not a.pin and pin_only(a.board):
-            a.board, a.pin = None, a.board          # `waycast TAABBB`
+            a.board, a.pin = None, a.board          # `beamland TAABBB`
         if not a.board and not a.pin:
             log.info("looking for boards …")
             boards = discovery.browse()

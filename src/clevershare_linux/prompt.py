@@ -18,7 +18,7 @@ def _gui() -> bool:
 
 
 def _zenity(args: list[str]) -> str:
-    r = subprocess.run(["zenity", "--title=WayCast", *args],
+    r = subprocess.run(["zenity", "--title=Beamland", *args],
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise Cancelled()
@@ -125,6 +125,6 @@ def ask_board() -> str:
 def error(text: str) -> None:
     """Show an error that would otherwise only be in a terminal nobody sees."""
     if _gui() and not sys.stderr.isatty():
-        subprocess.run(["zenity", "--error", "--title=WayCast",
+        subprocess.run(["zenity", "--error", "--title=Beamland",
                         f"--text={html.escape(text)}"],
                        capture_output=True)

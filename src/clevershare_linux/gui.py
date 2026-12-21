@@ -1,4 +1,4 @@
-"""waycast-gui: a small GTK window around the same sharing code as the CLI."""
+"""beamland-gui: a small GTK window around the same sharing code as the CLI."""
 from __future__ import annotations
 
 import json
@@ -21,7 +21,7 @@ from .session import SessionError  # noqa: E402
 
 log = logging.getLogger("clevershare")
 
-APP_ID = "io.github.waycast.WayCast"
+APP_ID = "io.github.beamland.Beamland"
 CONFIG = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") \
     / "clevershare" / "gui.json"
 PIN_ONLY = "Use PIN only"
@@ -78,7 +78,7 @@ class UiLogHandler(logging.Handler):
 
 class Window(Adw.ApplicationWindow):
     def __init__(self, app: Adw.Application) -> None:
-        super().__init__(application=app, title="WayCast", default_width=480,
+        super().__init__(application=app, title="Beamland", default_width=480,
                          default_height=680)
         self.cfg = load_config()
         self.boards: dict[str, list[str]] = {}
@@ -583,7 +583,7 @@ class Window(Adw.ApplicationWindow):
             self.set_visible(False)
             if self.running and not self.told_tray:
                 self.told_tray = True
-                app.notify("Still sharing", "Stop it from the WayCast tray icon.")
+                app.notify("Still sharing", "Stop it from the Beamland tray icon.")
             return True
         if self.running:
             self.quit_after_stop = True
@@ -618,12 +618,12 @@ class Window(Adw.ApplicationWindow):
     def tray_state(self) -> tray.TrayState:
         title = self.status_title.get_text()
         detail = self.status_detail.get_text()
-        icon, status = "waycast-symbolic", "Active"
+        icon, status = "beamland-symbolic", "Active"
         if self.running and not self.stopping:
             if title == "Sharing":
-                icon = "waycast-sharing-symbolic"
+                icon = "beamland-sharing-symbolic"
             elif title.startswith("Connection lost") or self.pin_dialog:
-                icon, status = "waycast-warning-symbolic", "NeedsAttention"
+                icon, status = "beamland-warning-symbolic", "NeedsAttention"
             elif "Allow" in title:
                 status = "NeedsAttention"
         shown = self.is_visible()
@@ -637,7 +637,7 @@ class Window(Adw.ApplicationWindow):
             tray.MenuItem(separator=True),
             tray.MenuItem("Quit", self.quit),
         ]
-        return tray.TrayState(icon=icon, status=status, title="WayCast",
+        return tray.TrayState(icon=icon, status=status, title="Beamland",
                               tooltip=f"{title}\n{detail}" if detail else title, items=items)
 
 
@@ -693,7 +693,7 @@ class App(Adw.Application):
         n = Gio.Notification.new(title)
         if body:
             n.set_body(body)
-        self.send_notification("waycast", n)
+        self.send_notification("beamland", n)
 
     def _sync_tray(self) -> bool:
         if self.tray and self.window:
